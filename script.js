@@ -1,5 +1,5 @@
 // 1-5 topshiriqlar
-function boshla() {
+if (localStorage.length == 0) {
   // 1) ismni saqlash
   localStorage.setItem("name", "Muhammad Siddiq");
   console.log(localStorage.getItem("name"));
@@ -18,9 +18,6 @@ function boshla() {
 
   // 5) hammasini o'chirish
   localStorage.clear();
-  console.log(localStorage.length);
-
-  document.getElementById("log").textContent = "1-5 bajarildi";
 }
 
 // 6-7) input orqali ism saqlash
@@ -46,7 +43,7 @@ localStorage.setItem("mevalar", JSON.stringify(mevalar));
 let data = JSON.parse(localStorage.getItem("mevalar"));
 console.log(data);
 
-document.getElementById("fruits").textContent = data.join(", ");
+document.getElementById("fruits").textContent = data;
 
 // 9) student objecti
 let student = {
@@ -60,16 +57,15 @@ data = JSON.parse(localStorage.getItem("student"));
 console.log(data);
 
 document.getElementById("student").innerHTML =
-  "Name: " + data.name + "<br>" +
-  "Age: " + data.age + "<br>" +
-  "Course: " + data.course;
+  "Ism: " + data.name + "<br>" +
+  "Yosh: " + data.age + "<br>" +
+  "Kurs: " + data.course;
 
 // 10) dark mode
 let darkBtn = document.getElementById("darkBtn");
 
 if (localStorage.getItem("theme") == "dark") {
   document.body.classList.add("dark");
-  darkBtn.textContent = "Light mode";
 }
 
 darkBtn.addEventListener("click", () => {
@@ -77,9 +73,7 @@ darkBtn.addEventListener("click", () => {
 
   if (document.body.classList.contains("dark")) {
     localStorage.setItem("theme", "dark");
-    darkBtn.textContent = "Light mode";
   } else {
     localStorage.setItem("theme", "light");
-    darkBtn.textContent = "Dark mode";
   }
 });
