@@ -1,40 +1,36 @@
-// // LocalStorage & Sessionstorage
-// // Browser xotirasi 5mb
-// // text => 1.2 bit
-// // LocalStorage => doimiy xotira
-// // Sessionstorage => vaqtinchalik xotira
-// // setItem(), getItem(), removeItem(), clear()
-
-// // setItem() => ma'lumot saqlash
+// LocalStorage & Sessionstorage
+// Browser xotirasi 5mb
+// text => 1.2 bit
+// LocalStorage => doimiy xotira
+// Sessionstorage => vaqtinchalik xotira
+// setItem(), getItem(), removeItem(), clear()
+// setItem() => ma'lumot saqlash
 // localStorage.setItem("name", "Diyora");
 // localStorage.setItem("city", "Namangan");
+
 // localStorage.setItem("key", "value"); => umumiy sintaksis
+
 // let username = "Muhammadali";
 // localStorage.setItem("user", username);
-// // localStorage.setItem("age"); // X
 
-// // getItem() => xotiradan malumot olish
+// getItem() => xotiradan ma'lumot olish
 // console.log(localStorage.getItem("city"));
 // console.log(localStorage.getItem("name"));
 // console.log(localStorage.getItem("user"));
 // console.log(localStorage.getItem("age")); //null
 
-// // removeItem() => ma'lumotni o'chirish
-// localStorage.removeItem("user");
+// removeItem() => ma'lumotni o'chirish
+//localStorage.removeItem("user");
 
-// // clear() => umumiy xotirani tozalash
+// clear() => umumiy xotirani tozalash
 // localStorage.clear();
 
-// // Array va Object
-// //Array saqlash
-// let students = ["MuhammadSiddiq", "MuhammadAli", "Mirzamuhammad"];
-// localStorage.setItem("students", JSON.stringify(students));
-// let data = JSON.parse(localStorage.getItem("students"));
-// console.log(data);
+// Array va Object
+//Array saqlash
+// let students = ["MuhammadSiddiq", "MuhammadAli", "Mirmahmud"];
 
-// // Uyga vazifa
-// 1-5 topshiriqlar
-if (localStorage.length == 0) {
+// Uyga vazifa 1-5
+if (localStorage.getItem("fruits") == null) {
   // 1) ismni saqlash
   localStorage.setItem("name", "MuhammadSiddiq");
   console.log(localStorage.getItem("name"));
@@ -49,13 +45,14 @@ if (localStorage.length == 0) {
 
   // 4) city ni o'chirish
   localStorage.removeItem("city");
-  console.log(localStorage.getItem("city")); // null
+  console.log(localStorage.getItem("city")); //null
 
   // 5) hammasini o'chirish
   localStorage.clear();
+  console.log(localStorage.length);
 }
 
-// // Amaliyot
+// Amaliyot (6-7)
 let input = document.getElementById("username");
 let btn = document.getElementById("save");
 let result = document.getElementById("result");
@@ -71,11 +68,11 @@ if (savedName) {
   result.textContent = savedName;
 }
 
-// 8) mevalarni saqlash
-let mevalar = ["Olma", "Banan", "Uzum", "Nok", "Shaftoli"];
-localStorage.setItem("mevalar", JSON.stringify(mevalar));
+// 8) 5 ta meva
+let fruits = ["Olma", "Banan", "Uzum", "Nok", "Shaftoli"];
+localStorage.setItem("fruits", JSON.stringify(fruits));
 
-let data = JSON.parse(localStorage.getItem("mevalar"));
+let data = JSON.parse(localStorage.getItem("fruits"));
 console.log(data);
 
 document.getElementById("fruits").textContent = data;
