@@ -1,7 +1,42 @@
+// // LocalStorage & Sessionstorage
+// // Browser xotirasi 5mb
+// // text => 1.2 bit
+// // LocalStorage => doimiy xotira
+// // Sessionstorage => vaqtinchalik xotira
+// // setItem(), getItem(), removeItem(), clear()
+
+// // setItem() => ma'lumot saqlash
+// localStorage.setItem("name", "Diyora");
+// localStorage.setItem("city", "Namangan");
+// localStorage.setItem("key", "value"); => umumiy sintaksis
+// let username = "Muhammadali";
+// localStorage.setItem("user", username);
+// // localStorage.setItem("age"); // X
+
+// // getItem() => xotiradan malumot olish
+// console.log(localStorage.getItem("city"));
+// console.log(localStorage.getItem("name"));
+// console.log(localStorage.getItem("user"));
+// console.log(localStorage.getItem("age")); //null
+
+// // removeItem() => ma'lumotni o'chirish
+// localStorage.removeItem("user");
+
+// // clear() => umumiy xotirani tozalash
+// localStorage.clear();
+
+// // Array va Object
+// //Array saqlash
+// let students = ["MuhammadSiddiq", "MuhammadAli", "Mirzamuhammad"];
+// localStorage.setItem("students", JSON.stringify(students));
+// let data = JSON.parse(localStorage.getItem("students"));
+// console.log(data);
+
+// // Uyga vazifa
 // 1-5 topshiriqlar
 if (localStorage.length == 0) {
   // 1) ismni saqlash
-  localStorage.setItem("name", "Muhammad Siddiq");
+  localStorage.setItem("name", "MuhammadSiddiq");
   console.log(localStorage.getItem("name"));
 
   // 2) yoshni saqlash va console ga chiqarish
@@ -20,7 +55,7 @@ if (localStorage.length == 0) {
   localStorage.clear();
 }
 
-// 6-7) input orqali ism saqlash
+// // Amaliyot
 let input = document.getElementById("username");
 let btn = document.getElementById("save");
 let result = document.getElementById("result");
@@ -47,7 +82,7 @@ document.getElementById("fruits").textContent = data;
 
 // 9) student objecti
 let student = {
-  name: "Muhammad Siddiq",
+  name: "MuhammadSiddiq",
   age: 16,
   course: "Frontend"
 };
